@@ -45,5 +45,4 @@ res.to_csv('results/knn_results.csv', index=False)
 
 best = res.sort_values('f1', ascending=False).iloc[0]
 
-print('BEST:', best['metric'], 'k =', best['k'],
-      'F1 =', best['f1'], 'recall =', best['recall'])
+print('BEST:', best['metric'], 'k =', best['k'], 'F1 =', best['f1'], 'recall =', best['recall'])
