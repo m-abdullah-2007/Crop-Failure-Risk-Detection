@@ -121,3 +121,32 @@ class DecisionTree:
 
         return best_t, best_gain
     
+    
+        
+    #find the best split by checking all feature columns
+    def _best_split(self, X, y):
+
+        n1 = int(y.sum())  # count label 1 means at risk
+
+        #impurity before splitting 
+        parent_imp = impurity(len(y) - n1, n1, self.criterion)
+
+        best_f = None
+        best_t = None
+        best_gain = 1e-9 
+
+        #loops through every feature column
+        for j in range(X.shape[1]):
+
+            
+            t, gain = self._best_split_for_feature(X[:, j], y, parent_imp)
+
+            if t is not None and gain > best_gain:
+                best_f = j
+                best_t = t
+                best_gain = gain
+
+        return best_f, best_t    
+    
+    
+    
