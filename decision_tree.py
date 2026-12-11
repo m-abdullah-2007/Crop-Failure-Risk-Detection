@@ -35,3 +35,29 @@ class Node:
         self.threshold = None     
         self.left = None          
         self.right = None         
+        
+        
+        
+
+#DecisionTree class builds and trains our decision tree
+
+class DecisionTree:
+
+    def __init__(self, criterion='gini', max_depth=8,min_samples_split=10, min_leaf=5): 
+         
+        self.criterion = criterion
+        self.max_depth = max_depth        #max no. of questions in a row
+        self.min_samples_split = min_samples_split   #min rows needed to split a node
+        self.min_leaf = min_leaf    # min row allowed in each final box 
+        self.root = None  
+
+    #fit()means learning from the training data
+    #where X contains input features and y contains answers (0 or 1)
+    def fit(self, X, y):
+
+        X = np.asarray(X)           #convrt features into a numpy array
+        y = np.asarray(y).astype(int)  #convert labels into whole numbers
+
+        self.root = self._build(X, y, 0)  #start building from depth 0
+
+        return self  #return the trained tree
