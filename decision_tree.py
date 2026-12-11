@@ -18,8 +18,20 @@ def impurity(n0, n1, criterion):
     if criterion == 'gini':
         return 2 * p * (1 - p)
 
-        
+
     if p == 0 or p == 1:
         return 0.0
 
     return -(p * math.log2(p) + (1 - p) * math.log2(1 - p))
+
+
+
+#every node is like one box in our decision tree
+class Node:
+    def __init__(self):
+        self.is_leaf = True       
+        self.prob = 0.0            
+        self.feature = None        
+        self.threshold = None     
+        self.left = None          
+        self.right = None         
