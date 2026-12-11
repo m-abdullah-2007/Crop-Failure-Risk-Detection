@@ -183,4 +183,37 @@ class DecisionTree:
         return node
     
     
+     
+    #make a prediction for one row by following the tree
+    def _predict_one(self, row):
+
+        node = self.root
+
+        while not node.is_leaf:
+
+            if row[node.feature] <= node.threshold:
+                node = node.left
+            else:
+                node = node.right
+
+        return node.prob
+
+    #get a risk score for every row
+    def predict_proba(self, X):
+
+        scores = []
+
+        for row in X:
+            score = self._predict_one(row)
+            scores.append(score)
+
+        return np.array(scores)
+
+    #predict 1 for (at risk) or 0 for (normal)
+    def predict(self, X):
+
+        return (self.predict_proba(X) >= 0.5).astype(int)
+    
+    
+    
     
