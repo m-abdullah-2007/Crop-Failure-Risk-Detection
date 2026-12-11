@@ -19,17 +19,22 @@ class KNN:
 
         out = np.empty((len(Xq), kmax), dtype=self.y.dtype)
 
-        chunk = 500
+        if self.metric == 'euclidean':
+            chunk = 500
+        else:
+            chunk = 8
 
         for s in range(0, len(Xq), chunk):
             q = Xq[s:s + chunk]
 
-            D = (q ** 2).sum(axis=1)[:, None] + self.sq[None, :] - 2 * q @ self.X.T
+            if self.metric == 'euclidean':
+                D = (q ** 2).sum(1)[:, None] + self.sq[None, :] - 2 * q @ self.X.T
+            else:
+                D = np.abs(q[:, None, :] - self.X[None, :, :]).sum(2)
 
             idx = np.argpartition(D, kmax - 1, axis=1)[:, :kmax]
 
             rows = np.arange(len(q))[:, None]
-
             order = np.argsort(D[rows, idx], axis=1)
 
             out[s:s + len(q)] = self.y[idx[rows, order]]
