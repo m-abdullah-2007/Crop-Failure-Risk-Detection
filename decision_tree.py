@@ -61,3 +61,63 @@ class DecisionTree:
         self.root = self._build(X, y, 0)  #start building from depth 0
 
         return self  #return the trained tree
+    
+    
+    
+    
+    
+
+      #its job is to find the best cutting point for one features
+    def _best_split_for_feature(self, values, y, parent_imp):
+
+        n = len(y)
+        
+        unique_vals, inverse = np.unique(values, return_inverse=True)
+
+        if len(unique_vals) < 2:
+            return None, 0.0
+
+        #count rows and atrisk rows for each value
+        rows_per_val = np.bincount(inverse).tolist()   
+        pos_per_val = np.bincount(inverse, weights=y).tolist()
+        unique_vals = unique_vals.tolist()
+
+        total_pos = sum(pos_per_val)
+
+        best_t = None
+        best_gain = 0.0
+
+        left_n = 0
+        left_pos = 0
+
+        #move the cut from left to right
+        for i in range(len(unique_vals) - 1):
+
+            left_n += rows_per_val[i]
+            left_pos += pos_per_val[i]
+
+            right_n = n - left_n
+            right_pos = total_pos - left_pos
+
+            
+            if left_n < self.min_leaf or right_n < self.min_leaf:
+                continue
+
+            
+            imp_left = impurity(left_n - left_pos, left_pos, self.criterion)
+            imp_right = impurity(right_n - right_pos, right_pos, self.criterion)
+
+            # calculates the average impurity after splitting
+            child_imp = (left_n * imp_left + right_n * imp_right) / n
+
+            
+            gain = parent_imp - child_imp
+
+            if gain > best_gain:
+                
+                best_gain = gain
+                
+                best_t = (unique_vals[i] + unique_vals[i + 1]) / 2
+
+        return best_t, best_gain
+    
