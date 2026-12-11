@@ -149,4 +149,38 @@ class DecisionTree:
         return best_f, best_t    
     
     
+     
+    #build the tree by creating nodes and splitting the data
+    def _build(self, X, y, depth):
+
+        node = Node()
+        node.prob = float(y.mean())
+
+        #base case to stop the splitting 
+        too_deep = depth >= self.max_depth
+        too_small = len(y) < self.min_samples_split
+        already_pure = node.prob == 0.0 or node.prob == 1.0
+
+        if too_deep or too_small or already_pure:
+            return node
+
+        
+        f, t = self._best_split(X, y)
+
+        if f is None:
+            return node
+
+        #we are divide rows into left and right groups
+        mask = X[:, f] <= t
+
+        node.is_leaf = False
+        node.feature = f
+        node.threshold = t
+
+        node.left = self._build(X[mask], y[mask], depth + 1)
+        node.right = self._build(X[~mask], y[~mask], depth + 1)
+
+        return node
+    
+    
     
