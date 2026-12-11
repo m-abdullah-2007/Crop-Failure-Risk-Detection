@@ -3,10 +3,10 @@
 CS220 Artificial Intelligence, Fall 2026
 
 **Group members:**
-- Member 1
-- Member 2: 
-- Member 3:
-- Member 4: : Tayyab Ahmed Minhas BSCS25031
+- Member 1: Muhummad Abdullah BSCS25017
+- Member 2: Omer Abdullah BSCS25135
+- Member 3: Muhammad Abu Bakar Abdul Ghani BSCS25109
+- Member 4: Tayyab Ahmed Minhas BSCS25031
 
 
 ## Problem
