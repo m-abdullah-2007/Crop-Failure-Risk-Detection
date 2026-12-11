@@ -216,4 +216,32 @@ class DecisionTree:
     
     
     
+      
+
     
+    def print_tree(self, feature_names, max_show_depth=3):
+
+        self._print_node(self.root, feature_names, 0, max_show_depth)
+
+    def _print_node(self, node, names, depth, max_show_depth):
+
+        pad = '       ' * depth
+
+        if node.is_leaf:
+            print(pad + 'LEAF: risk share =', round(node.prob, 3))
+            return
+
+        if depth >= max_show_depth:
+            print(pad + '... (deeper levels hidden)')
+            return
+
+        print(pad + 'if', names[node.feature], '<=', round(node.threshold, 3), ':')
+
+        self._print_node(node.left, names, depth + 1, max_show_depth)
+
+        print(pad + 'else:')
+
+        self._print_node(node.right, names, depth + 1, max_show_depth)
+        
+        
+        
