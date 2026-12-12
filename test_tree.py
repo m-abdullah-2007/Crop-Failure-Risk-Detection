@@ -15,7 +15,7 @@ print('Test 1 passed')
 
 
 
-
+print()   
 
 
 print('Test 2:-> fake data')
@@ -32,5 +32,31 @@ for crit in ['gini', 'entropy']:
         acc = (model.predict(Xte) == yte).mean()   # share of correct predictions
         print(crit, 'depth', depth, 'test accuracy', round(acc, 3))
 print('Test 2 finished (depth 1 should be lower, depth 2+ should be near 1.0)')
+
+
+
+
+
+print()   
+
+
+print('Test 3:-> real data')
+from prep import get_data
+
+d = get_data() # d is a dictionary of ready data
+model = DecisionTree('gini', 6).fit(d['Xtr'], d['ytr'])
+
+train_acc = (model.predict(d['Xtr']) == d['ytr']).mean()
+test_acc = (model.predict(d['Xte']) == d['yte']).mean()
+print('train accuracy:', round(train_acc, 4))
+print('test accuracy :', round(test_acc, 4))
+print('The very first question of the tree uses:', d['cols'][model.root.feature])
+
+assert test_acc > 0.75    # the manual says it must be above 0.75
+print('Top of the tree:')
+model.print_tree(d['cols'], 3)
+print('Test 3 passed')
+
+
 
 
