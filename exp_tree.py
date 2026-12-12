@@ -91,3 +91,11 @@ for crit in ['gini', 'entropy']:
         rows.append(row)
 
         print(crit, 'depth', depth, '-> test F1 =', row['f1'])        
+        
+        
+
+
+#save all results
+pd.DataFrame(rows).to_csv('results/tree_results.csv', index=False)
+
+print('Saved results/tree_results.csv (16 rows)')
